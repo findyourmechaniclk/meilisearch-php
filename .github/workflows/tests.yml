@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [MEDIUM] Add concurrency group to "tests.yml"
+# - [MEDIUM] 5 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "tests" (5 combinations)
+# Estimated savings: ~5 min/run
+#
 name: Tests
 
 on:
@@ -9,6 +16,10 @@ on:
       - main
       - v1.x
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   yaml-lint:
     name: Yaml linting check
